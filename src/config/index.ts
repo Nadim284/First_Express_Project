@@ -1,0 +1,17 @@
+import dotenv from 'dotenv'
+import path from 'path'
+
+dotenv.config({
+    path : path.join(process.cwd(), ".env")
+});
+
+const config = {
+    port: Number(process.env.PORT) || 5000,
+    db_url: process.env.DB_URL as string,
+    jwt_secret: process.env.JWT_SECRET as string,
+    refresh_secret: process.env.REFRESH_SECRET as string,
+    accessToken_expiresIn: process.env.accessToken_expiresIn as string,
+    refreshToken_expiresIn: process.env.refreshToken_expiresIn as string
+}
+
+export default config;
